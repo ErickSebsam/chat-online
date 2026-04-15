@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Chat en tiempo real</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Chat 💬</h1>
+
+<div class="room-container">
+  <input type="text" id="inputSala" placeholder="Nombre de sala" />
+  <button onclick="unirseSala()">Unirse a sala</button>
+  <div id="roomInfo"></div>
+  <div id="playersCount"></div>
+</div>
+
+<div class="game-container">
+  <h2>Juego: Piedra, Papel o Tijeras</h2>
+  <div class="game-buttons">
+    <button onclick="enviarJugada('piedra')">Piedra</button>
+    <button onclick="enviarJugada('papel')">Papel</button>
+    <button onclick="enviarJugada('tijeras')">Tijeras</button>
+  </div>
+  <div id="gameStatus"></div>
+  <div id="miJugada"></div>
+  <div id="jugadaOponente"></div>
+  <div id="resultadoJuego"></div>
+</div>
+
+<div id="mensajes"></div>
+
+<div class="input-container">
+    <input type="text" id="inputMensaje" placeholder="Escribe algo..." />
+    <button onclick="enviarMensaje()">Enviar</button>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
